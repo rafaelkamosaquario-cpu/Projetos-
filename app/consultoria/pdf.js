@@ -135,7 +135,9 @@
       setColor(COLORS.white);
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(13);
-      doc.text('RODOCORE', margin, 12);
+      if (typeof window !== 'undefined' && window.rodocorePdfMark) {
+        doc.addImage(window.rodocorePdfMark, 'PNG', margin, 4, 42, 8.2);
+      }
       setColor(COLORS.blue);
       doc.setFontSize(7.5);
       doc.text('CONSULTORIA EM GESTÃO DE FROTAS', margin, 18);

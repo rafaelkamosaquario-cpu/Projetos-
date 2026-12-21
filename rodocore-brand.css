@@ -1,5 +1,4 @@
-/* Identidade compartilhada: site, diagnóstico público e consultoria.
-   A escrita é uma janela sobre o PNG original (1280x1280), não uma fonte substituta. */
+/* RodoCore: originais vetoriais em brand/. */
 .brand, .brand-lockup { gap: .65rem; min-width: 0; }
 .brand img, .brand-logo-img, .boot-screen img {
   width: 64px;
@@ -14,10 +13,7 @@
   flex: 0 0 auto;
   width: 160px;
   height: 20px;
-  background-image: url("rodocore-brand-202609.png");
-  background-repeat: no-repeat;
-  background-size: 108% 875%;
-  background-position: 50% 67.8%;
+  background: url("brand/wordmark-dark.svg") left center / contain no-repeat;
 }
 .brand-row .rodocore-wordmark, .auth-brand .rodocore-wordmark {
   width: clamp(160px, 18vw, 240px);
@@ -57,3 +53,10 @@
   .rodocore-contacts { flex-direction: column; gap: 12px; }
   .rodocore-tagline { font-size: 9px; }
 }
+
+
+.rodocore-wordmark, .brand-row .rodocore-wordmark, .auth-brand .rodocore-wordmark,
+.sidebar-brand .rodocore-wordmark { height:auto; aspect-ratio:1078/211; max-width:100%; }
+.brand-row .rodocore-wordmark, .auth-brand .rodocore-wordmark {max-height:44px;}
+.brand img[src$="brand/symbol-dark.svg"], .brand-logo-img {object-fit:contain;border-radius:0;box-shadow:none;}
+@media(max-width:600px){.brand-row .rodocore-wordmark, .auth-brand .rodocore-wordmark {max-height:28px;}}
