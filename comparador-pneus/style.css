@@ -1,0 +1,105 @@
+/* Comparador de pneus RodoCore. Usa as variáveis e componentes de ../diagnostico/style.css. */
+.cp-shell { width: min(1120px, calc(100% - 2rem)); margin-inline: auto; padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(3rem, 7vw, 5rem); }
+.cp-hero { max-width: 760px; margin-bottom: 2rem; }
+.cp-hero h1 { margin-bottom: 1rem; font-size: clamp(2.1rem, 5vw, 3.6rem); letter-spacing: -0.03em; text-transform: uppercase; }
+.cp-hero .hero-lead { margin-bottom: 0; }
+
+.cp-form, .cp-resultado { display: grid; gap: 1.25rem; }
+.cp-resultado { margin-top: 2.5rem; scroll-margin-top: 1rem; }
+
+.cp-panel { min-width: 0; padding: clamp(1.15rem, 3vw, 1.6rem); border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(180deg, rgba(17, 27, 42, 0.92), rgba(13, 20, 32, 0.92)); box-shadow: var(--shadow); }
+.cp-panel-head { margin-bottom: 1.1rem; }
+.cp-panel-head .panel-kicker { margin-bottom: 0.35rem; }
+.cp-panel h2 { margin: 0; font-size: clamp(1.25rem, 2.6vw, 1.6rem); }
+.cp-panel h3 { margin: 0; font-family: var(--display); font-size: 1.25rem; line-height: 1.25; }
+.cp-proposto { border-top: 3px solid var(--check); }
+.cp-tire:not(.cp-proposto) { border-top: 3px solid var(--signal); }
+
+.cp-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.cp-grid { display: grid; gap: 0.9rem; }
+.cp-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cp-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cp-span-3 { grid-column: 1 / -1; }
+
+.cp-block + .cp-block { margin-top: 1.1rem; padding-top: 1.1rem; border-top: 1px dashed var(--line); }
+.cp-block-title { margin: 0 0 0.7rem; color: var(--text); font-weight: 800; font-size: 0.95rem; }
+.cp-block-title span { margin-left: 0.4rem; color: var(--text-muted); font: 700 0.62rem var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
+.cp-tire .field label { font-size: 0.82rem; }
+.cp-hint { display: block; margin-top: 0.4rem; color: var(--text-muted); font-size: 0.8rem; }
+
+.cp-prefix { position: relative; }
+.cp-prefix > em { position: absolute; top: 50%; left: 0.8rem; transform: translateY(-50%); color: var(--text-muted); font-style: normal; font-size: 0.85rem; pointer-events: none; }
+.cp-prefix input { padding-left: 2.4rem; padding-right: 0.82rem; }
+
+.cp-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.85rem 1rem; }
+.cp-limpar { margin-left: auto; }
+.text-button { border: 0; background: none; padding: 0.4rem; color: var(--text-soft); cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+.text-button:hover { color: var(--text); }
+
+.cp-erros { padding: 1rem 1.15rem; border: 1px solid rgba(255, 107, 107, 0.45); border-radius: var(--radius-small); background: rgba(255, 107, 107, 0.08); }
+.cp-erros p { margin: 0; color: #ffd0d0; font-size: 0.92rem; }
+.cp-erros p + p { margin-top: 0.4rem; }
+
+.cp-veredito { padding: clamp(1.3rem, 3vw, 1.9rem); border: 1px solid rgba(47, 143, 255, 0.4); border-radius: var(--radius); background: radial-gradient(ellipse 70% 120% at 100% 0%, rgba(47, 143, 255, 0.22), transparent 70%), var(--panel); }
+.cp-veredito .eyebrow { margin-bottom: 0.4rem; }
+.cp-veredito h2 { margin: 0 0 0.6rem; font-size: clamp(1.45rem, 3.4vw, 2.2rem); }
+.cp-veredito h2 strong { color: var(--check); }
+.cp-veredito p:last-child { margin: 0; color: var(--text-soft); }
+
+.cp-card-top { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; }
+.cp-card-top .panel-kicker { margin: 0; }
+.cp-card.atual { border-top: 3px solid var(--signal); }
+.cp-card.proposto { border-top: 3px solid var(--check); }
+.cp-card h3 { margin-top: 0.55rem; }
+.cp-card-sub { margin: 0.25rem 0 0; color: var(--text-muted); font-size: 0.88rem; }
+.cp-vencedor { box-shadow: 0 0 0 1px rgba(46, 204, 113, 0.55), var(--shadow); }
+.cp-selo { padding: 0.25rem 0.55rem; border: 1px solid var(--check); border-radius: 999px; background: var(--check-soft); color: var(--check); font: 700 0.62rem var(--mono); letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
+
+.cp-cpk { margin: 1rem 0; font-family: var(--display); font-weight: 700; font-size: clamp(1.8rem, 4vw, 2.4rem); line-height: 1.1; }
+.cp-cpk span { display: block; margin-bottom: 0.2rem; color: var(--text-muted); font: 700 0.68rem var(--mono); letter-spacing: 0.1em; }
+.cp-cpk small { margin-left: 0.4rem; color: var(--text-soft); font: 600 0.85rem var(--body); }
+
+.cp-metricas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem 1rem; margin: 0 0 1rem; }
+.cp-metricas div { min-width: 0; padding-top: 0.55rem; border-top: 1px solid var(--line); }
+.cp-metricas dt { color: var(--text-muted); font-size: 0.76rem; }
+.cp-metricas dd { margin: 0.1rem 0 0; font-weight: 750; font-variant-numeric: tabular-nums; }
+.cp-economia { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 1rem; margin-bottom: 0; }
+.cp-economia dd { font-size: 1.3rem; font-family: var(--display); }
+.cp-ok { color: var(--check); }
+.cp-alerta { color: var(--warning); }
+
+.cp-etapas { width: 100%; border-collapse: collapse; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+.cp-etapas th, .cp-etapas td { padding: 0.5rem 0.4rem; border-bottom: 1px solid var(--line); text-align: right; vertical-align: top; }
+.cp-etapas th:first-child { text-align: left; }
+.cp-etapas thead th { color: var(--text-muted); font: 700 0.64rem var(--mono); letter-spacing: 0.06em; text-transform: uppercase; }
+.cp-etapas tbody th { font-weight: 700; }
+.cp-etapas small { display: block; color: var(--text-muted); font-size: 0.72rem; font-weight: 500; }
+
+.cp-barras { display: grid; gap: 1rem; }
+.cp-barra-rotulo { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: 0.4rem; font-size: 0.9rem; }
+.cp-barra-rotulo span { color: var(--text-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cp-barra-trilho { height: 14px; border-radius: 999px; background: rgba(255, 255, 255, 0.06); overflow: hidden; }
+.cp-barra-trilho span { display: block; height: 100%; border-radius: inherit; background: var(--signal); }
+.cp-barra.proposto .cp-barra-trilho span { background: var(--check); }
+
+.cp-nota { margin: 0; padding-left: 1rem; border-left: 3px solid var(--signal); color: var(--text-soft); font-size: 0.9rem; }
+
+@media (max-width: 900px) {
+  .cp-pair { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .cp-grid-2, .cp-grid-3, .cp-economia { grid-template-columns: 1fr; }
+  .cp-actions .button { width: 100%; }
+  .cp-limpar { margin-left: 0; }
+  .product-link { padding-inline: 0.55rem; }
+}
+
+@media print {
+  body { background: #fff !important; color: #111 !important; }
+  .site-header, .rodocore-footer, .cp-form, .cp-no-print, .skip-link { display: none !important; }
+  .cp-shell { width: 100%; padding: 0; }
+  .cp-hero .hero-lead { color: #333; }
+  .cp-panel, .cp-veredito { background: #fff !important; box-shadow: none !important; border-color: #ccc !important; break-inside: avoid; }
+  .cp-panel *, .cp-veredito *, .cp-nota { color: #111 !important; }
+  .cp-pair { grid-template-columns: 1fr 1fr; }
+}

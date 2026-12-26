@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Comparador de pneus RodoCore: compare o pneu atual com o proposto e veja qual sai mais barato por quilômetro (CPK), com recapagens.">
+  <title>Comparador de pneus — RodoCore</title>
+  <link rel="icon" href="../brand/symbol.svg">
+  <link rel="stylesheet" href="../diagnostico/style.css">
+  <link rel="stylesheet" href="../rodocore-brand.css?v=solid3">
+  <link rel="stylesheet" href="style.css?v=20261226">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Ir para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../" aria-label="RodoCore — voltar ao site">
+        <img src="../brand/symbol-dark.svg" alt="" width="42" height="42">
+        <span class="rodocore-signature"><span class="rodocore-wordmark" role="img" aria-label="RodoCore"></span><span class="rodocore-tagline">Inteligência que move frotas</span></span>
+      </a>
+      <nav class="product-switch" aria-label="Ferramentas RodoCore">
+        <a class="product-link" href="../diagnostico/">Check-up</a>
+        <a class="product-link current" href="./" aria-current="page">Comparador de pneus</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="cp-shell">
+    <section class="cp-hero" aria-labelledby="cp-title">
+      <p class="eyebrow"><span class="status-dot"></span> Ferramenta gratuita · Pneus</p>
+      <h1 id="cp-title">Comparador de pneus</h1>
+      <p class="hero-lead">Compare o pneu que você usa hoje com o pneu proposto. Some a compra e as recapagens, divida pelos quilômetros rodados e veja qual sai mais barato por km (CPK).</p>
+    </section>
+
+    <form id="comparador" class="cp-form" novalidate>
+      <section class="cp-panel cp-operacao" aria-labelledby="op-title">
+        <div class="cp-panel-head">
+          <p class="panel-kicker">01 · Operação</p>
+          <h2 id="op-title">Como a frota roda</h2>
+        </div>
+        <div class="cp-grid cp-grid-2">
+          <div class="field">
+            <label for="kmMes">Km/mês que o veículo roda</label>
+            <div class="input-suffix"><input id="kmMes" name="kmMes" inputmode="decimal" autocomplete="off" placeholder="Ex.: 10.000"><span>km/mês</span></div>
+            <small class="cp-hint">Usado para converter meses em km e para projetar a economia mensal.</small>
+          </div>
+          <div class="field">
+            <label for="quantidade">Quantos pneus nessa posição</label>
+            <div class="input-suffix"><input id="quantidade" name="quantidade" inputmode="numeric" autocomplete="off" placeholder="Ex.: 8"><span>pneus</span></div>
+            <small class="cp-hint">Opcional. Multiplica a economia mensal e anual.</small>
+          </div>
+        </div>
+      </section>
+
+      <div class="cp-pair">
+        <section class="cp-panel cp-tire" data-pneu="atual" aria-labelledby="atual-title">
+          <div class="cp-panel-head">
+            <p class="panel-kicker">02 · Pneu atual</p>
+            <h2 id="atual-title">O que você usa hoje</h2>
+          </div>
+        </section>
+        <section class="cp-panel cp-tire cp-proposto" data-pneu="proposto" aria-labelledby="proposto-title">
+          <div class="cp-panel-head">
+            <p class="panel-kicker">03 · Pneu proposto</p>
+            <h2 id="proposto-title">O que você quer testar</h2>
+          </div>
+        </section>
+      </div>
+
+      <div id="form-erros" class="cp-erros" role="alert" hidden></div>
+
+      <div class="cp-actions">
+        <button class="button button-primary" type="submit">Calcular CPK</button>
+        <button class="button button-secondary" type="button" id="exemplo">Ver um exemplo</button>
+        <button class="text-button cp-limpar" type="button" id="limpar">Limpar tudo</button>
+      </div>
+    </form>
+
+    <section id="resultado" class="cp-resultado" aria-live="polite" hidden>
+      <div class="cp-veredito" id="veredito"></div>
+      <div class="cp-pair" id="cartoes"></div>
+      <div class="cp-panel cp-barras-panel">
+        <p class="panel-kicker">Custo por 1.000 km</p>
+        <div id="barras" class="cp-barras"></div>
+      </div>
+      <div class="cp-panel" id="economia-panel"></div>
+      <p class="cp-nota">Estimativa feita com os dados informados. Aplicação, carga, rota, calibragem e alinhamento mudam o resultado real. Para comparar com segurança, acompanhe os dois pneus na mesma posição e no mesmo tipo de operação.</p>
+      <div class="cp-actions cp-no-print">
+        <button class="button button-secondary" type="button" id="imprimir">Imprimir ou salvar PDF</button>
+        <a class="button button-primary" id="whatsapp" href="https://wa.me/5541997295836?text=Ol%C3%A1%2C%20Rafael!%20Usei%20o%20comparador%20de%20pneus%20da%20RodoCore%20e%20quero%20conversar%20sobre%20os%20pneus%20da%20minha%20frota." target="_blank" rel="noopener">Conversar com a RodoCore ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodocore-footer"><div class="rodocore-footer-inner"><div class="rodocore-signature"><span class="rodocore-wordmark" role="img" aria-label="RodoCore"></span><span class="rodocore-tagline">Inteligência que move frotas</span></div><div class="rodocore-contacts"><a href="https://wa.me/5541997295836" target="_blank" rel="noopener">(41) 99729-5836</a><a href="mailto:rodocorers@gmail.com">rodocorers@gmail.com</a><a href="https://www.instagram.com/rodocoreconsultoria/" target="_blank" rel="noopener">Instagram @rodocoreconsultoria</a></div></div></footer>
+
+  <template id="tpl-pneu">
+    <div class="cp-block">
+      <p class="cp-block-title">Identificação</p>
+      <div class="cp-grid cp-grid-2">
+        <div class="field"><label data-for="marca">Marca</label><input data-campo="marca" autocomplete="off" placeholder="Ex.: Michelin"></div>
+        <div class="field"><label data-for="modelo">Modelo</label><input data-campo="modelo" autocomplete="off" placeholder="Ex.: X Multi Z"></div>
+        <div class="field"><label data-for="medida">Medida</label><input data-campo="medida" autocomplete="off" placeholder="Ex.: 295/80 R22.5" list="medidas"></div>
+        <div class="field"><label data-for="aplicacao">Aplicação</label>
+          <select data-campo="aplicacao"><option value="">Selecione</option><option>Direcional</option><option>Tração</option><option>Livre</option></select>
+        </div>
+        <div class="field"><label data-for="sulcoNovo">Sulco novo</label><div class="input-suffix"><input data-campo="sulcoNovo" inputmode="decimal" autocomplete="off" placeholder="Ex.: 16"><span>mm</span></div></div>
+      </div>
+    </div>
+    <div class="cp-block">
+      <p class="cp-block-title">Vida do pneu novo</p>
+      <div class="cp-grid cp-grid-3">
+        <div class="field"><label data-for="valorNovo">Valor do pneu</label><div class="input-suffix cp-prefix"><em>R$</em><input data-campo="valorNovo" inputmode="decimal" autocomplete="off" placeholder="0,00"></div></div>
+        <div class="field"><label data-for="kmNovo">Km rodados</label><div class="input-suffix"><input data-campo="kmNovo" inputmode="decimal" autocomplete="off" placeholder="Ex.: 120.000"><span>km</span></div></div>
+        <div class="field"><label data-for="mesesNovo">ou meses de uso</label><div class="input-suffix"><input data-campo="mesesNovo" inputmode="decimal" autocomplete="off" placeholder="Ex.: 12"><span>meses</span></div></div>
+      </div>
+    </div>
+    <div class="cp-block" data-rec="0">
+      <p class="cp-block-title">1ª recapagem <span>opcional</span></p>
+      <div class="cp-grid cp-grid-3">
+        <div class="field"><label data-for="rec0custo">Custo</label><div class="input-suffix cp-prefix"><em>R$</em><input data-campo="rec0custo" inputmode="decimal" autocomplete="off" placeholder="0,00"></div></div>
+        <div class="field"><label data-for="rec0km">Km rodados</label><div class="input-suffix"><input data-campo="rec0km" inputmode="decimal" autocomplete="off" placeholder="Ex.: 80.000"><span>km</span></div></div>
+        <div class="field"><label data-for="rec0meses">ou meses de uso</label><div class="input-suffix"><input data-campo="rec0meses" inputmode="decimal" autocomplete="off" placeholder="Ex.: 8"><span>meses</span></div></div>
+        <div class="field cp-span-3"><label data-for="rec0banda">Modelo da banda</label><input data-campo="rec0banda" autocomplete="off" placeholder="Ex.: banda de tração"></div>
+      </div>
+    </div>
+    <div class="cp-block" data-rec="1">
+      <p class="cp-block-title">2ª recapagem <span>opcional</span></p>
+      <div class="cp-grid cp-grid-3">
+        <div class="field"><label data-for="rec1custo">Custo</label><div class="input-suffix cp-prefix"><em>R$</em><input data-campo="rec1custo" inputmode="decimal" autocomplete="off" placeholder="0,00"></div></div>
+        <div class="field"><label data-for="rec1km">Km rodados</label><div class="input-suffix"><input data-campo="rec1km" inputmode="decimal" autocomplete="off" placeholder="Ex.: 60.000"><span>km</span></div></div>
+        <div class="field"><label data-for="rec1meses">ou meses de uso</label><div class="input-suffix"><input data-campo="rec1meses" inputmode="decimal" autocomplete="off" placeholder="Ex.: 6"><span>meses</span></div></div>
+        <div class="field cp-span-3"><label data-for="rec1banda">Modelo da banda</label><input data-campo="rec1banda" autocomplete="off" placeholder="Ex.: banda de tração"></div>
+      </div>
+    </div>
+  </template>
+
+  <datalist id="medidas">
+    <option value="295/80 R22.5"><option value="275/80 R22.5"><option value="215/75 R17.5"><option value="11.00 R22"><option value="1000 R20"><option value="385/65 R22.5"><option value="315/80 R22.5">
+  </datalist>
+
+  <script src="engine.js?v=20261226"></script>
+  <script src="app.js?v=20261226"></script>
+</body>
+</html>
